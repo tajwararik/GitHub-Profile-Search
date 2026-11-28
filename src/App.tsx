@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { User, Repo, SearchResults } from "./types";
-import { showSearchResults, useFetchData } from "./services/github";
+import type { User, Repo } from "./types";
+import { useSearchResults, useFetchData } from "./services/github";
 import Hero from "./components/Hero";
 import DisplayRepos from "./components/Repo";
 import "./globals.css";
@@ -9,8 +9,6 @@ function App() {
   const [username, setUsername] = useState("github");
 
   const [searchUser, setSearchUser] = useState("");
-
-  const [searchResults, setSearchResults] = useState<SearchResults[]>([]);
 
   const [userInfo, setUserInfo] = useState<User>({
     username: "",
@@ -25,7 +23,7 @@ function App() {
 
   useFetchData(username, setUserInfo, setUserRepos);
 
-  showSearchResults(searchUser, setSearchResults);
+  const { searchResults } = useSearchResults(searchUser);
 
   const handleSearchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.value) setUsername("github");

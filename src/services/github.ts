@@ -1,11 +1,10 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import type { SearchResults, Repo, User } from "../types";
 import formateLateUpdate from "../utils/formateDate";
 
-export function showSearchResults(
-  searchUser: string,
-  setSearchResults: React.Dispatch<React.SetStateAction<SearchResults[]>>,
-) {
+export function useSearchResults(searchUser: string) {
+  const [searchResults, setSearchResults] = useState<SearchResults[]>([]);
+
   useEffect(() => {
     if (!searchUser) return;
 
@@ -37,6 +36,8 @@ export function showSearchResults(
       controller.abort();
     };
   }, [searchUser]);
+
+  return { searchResults };
 }
 
 export const useFetchData = (

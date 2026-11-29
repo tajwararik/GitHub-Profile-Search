@@ -9,7 +9,7 @@ function App() {
 
   const [searchUser, setSearchUser] = useState("");
 
-  const { userInfo, userRepos } = useFetchData(username);
+  const { userInfo, userRepos, loading } = useFetchData(username);
 
   const { searchResults } = useSearchResults(searchUser);
 
@@ -23,15 +23,23 @@ function App() {
   };
 
   return (
-    <main className="w-full font-fn">
-      <Hero
-        userInfo={userInfo}
-        searchUser={searchUser}
-        handleSearchUser={handleSearchUser}
-        searchResults={searchResults}
-        handleGetUser={handleGetUser}
-      />
-      <DisplayRepos userRepos={userRepos} />
+    <main className="w-full min-h-screen font-fn relative">
+      {loading ? (
+        <p className="text-fn-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+          Loading...
+        </p>
+      ) : (
+        <>
+          <Hero
+            userInfo={userInfo}
+            searchUser={searchUser}
+            handleSearchUser={handleSearchUser}
+            searchResults={searchResults}
+            handleGetUser={handleGetUser}
+          />
+          <DisplayRepos userRepos={userRepos} />
+        </>
+      )}
     </main>
   );
 }

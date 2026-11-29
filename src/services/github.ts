@@ -41,16 +41,9 @@ export const useSearchResults = (searchUser: string) => {
 };
 
 export const useFetchData = (username: string) => {
-  const [userInfo, setUserInfo] = useState<User>({
-    username: "",
-    avatar: "",
-    bio: "",
-    followers: null,
-    following: null,
-    location: "",
-  });
-
+  const [userInfo, setUserInfo] = useState<User | null>(null);
   const [userRepos, setUserRepos] = useState<Repo[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -93,15 +86,17 @@ export const useFetchData = (username: string) => {
         }));
 
         setUserRepos(repos);
+        setLoading(false);
       })
       .catch((error) => {
         if (error.name !== "AbortError") console.log(error);
-      });
+      })
+      .finally(() => setLoading(false));
 
     return () => {
       controller.abort();
     };
   }, [username]);
 
-  return { userInfo, userRepos };
+  return { userInfo, userRepos, loading };
 };

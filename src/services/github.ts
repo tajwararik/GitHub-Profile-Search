@@ -54,48 +54,34 @@ export const useFetchData = (username: string) => {
 
   useEffect(() => {
     const controller = new AbortController();
-
-    fetch(`https://api.github.com/users/${username}`, {
+    const options = {
       signal: controller.signal,
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error("Failed to fetch GitHub user info.");
-
-        return response.json();
-      })
-      .then((data) => {
-        setUserInfo({
-          username: data.name,
-          avatar: data.avatar_url,
-          bio: data.bio,
-          followers: data.followers,
-          following: data.following,
-          location: data.location,
-        });
-      })
-      .catch((error) => {
-        if (error.name !== "AbortError") console.log(error);
-      });
-
-    return () => {
-      controller.abort();
     };
-  }, [username]);
 
-  useEffect(() => {
-    const controller = new AbortController();
+    Promise.all([
+      fetch(`https://api.github.com/users/${username}`, options),
+      fetch(`https://api.github.com/users/${username}/repos`, options),
+    ])
+      .then(([infoResponse, reposResponse]) => {
+        if (!infoResponse.ok)
+          throw new Error("Failed to fetch GitHub user info.");
 
-    fetch(`https://api.github.com/users/${username}/repos`, {
-      signal: controller.signal,
-    })
-      .then((response) => {
-        if (!response.ok)
+        if (!reposResponse.ok)
           throw new Error("Failed to fetch GitHub user repositories.");
 
-        return response.json();
+        return Promise.all([infoResponse.json(), reposResponse.json()]);
       })
-      .then((data) => {
-        const repos: Repo[] = data.map((repo: any) => ({
+      .then(([infoData, reposData]) => {
+        setUserInfo({
+          username: infoData.name,
+          avatar: infoData.avatar_url,
+          bio: infoData.bio,
+          followers: infoData.followers,
+          following: infoData.following,
+          location: infoData.location,
+        });
+
+        const repos: Repo[] = reposData.map((repo: any) => ({
           id: repo.id,
           name: repo.name,
           url: repo.html_url,

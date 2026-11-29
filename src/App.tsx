@@ -14,8 +14,6 @@ function App() {
   const { searchResults } = useSearchResults(searchUser);
 
   const handleSearchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.value) setUsername("github");
-
     setSearchUser(e.target.value);
   };
 

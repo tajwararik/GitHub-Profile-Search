@@ -87,8 +87,8 @@ export const useFetchData = (username: string) => {
           url: repo.html_url,
           description: repo.description,
           license: repo.license?.name,
-          forks: repo.forks,
-          stars: repo.watchers,
+          forks: repo.forks_count,
+          stars: repo.stargazers_count,
           lastUpdated: formateLateUpdate(repo.updated_at),
         }));
 

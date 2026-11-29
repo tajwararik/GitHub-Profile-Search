@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import type { SearchResults, Repo, User } from "../types";
 import formateLateUpdate from "../utils/formateDate";
 
-export function useSearchResults(searchUser: string) {
+export const useSearchResults = (searchUser: string) => {
   const [searchResults, setSearchResults] = useState<SearchResults[]>([]);
 
   useEffect(() => {
@@ -38,13 +38,20 @@ export function useSearchResults(searchUser: string) {
   }, [searchUser]);
 
   return { searchResults };
-}
+};
 
-export const useFetchData = (
-  username: string,
-  setUserinfo: React.Dispatch<React.SetStateAction<User>>,
-  setUserRepos: React.Dispatch<React.SetStateAction<Repo[]>>,
-) => {
+export const useFetchData = (username: string) => {
+  const [userInfo, setUserInfo] = useState<User>({
+    username: "",
+    avatar: "",
+    bio: "",
+    followers: null,
+    following: null,
+    location: "",
+  });
+
+  const [userRepos, setUserRepos] = useState<Repo[]>([]);
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -57,7 +64,7 @@ export const useFetchData = (
         return response.json();
       })
       .then((data) => {
-        setUserinfo({
+        setUserInfo({
           username: data.name,
           avatar: data.avatar_url,
           bio: data.bio,
@@ -73,7 +80,7 @@ export const useFetchData = (
     return () => {
       controller.abort();
     };
-  }, [username, setUserinfo]);
+  }, [username]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -108,5 +115,7 @@ export const useFetchData = (
     return () => {
       controller.abort();
     };
-  }, [username, setUserRepos]);
+  }, [username]);
+
+  return { userInfo, userRepos };
 };

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { User, Repo } from "./types";
 import { useSearchResults, useFetchData } from "./services/github";
 import Hero from "./components/Hero";
 import DisplayRepos from "./components/Repo";
@@ -10,18 +9,7 @@ function App() {
 
   const [searchUser, setSearchUser] = useState("");
 
-  const [userInfo, setUserInfo] = useState<User>({
-    username: "",
-    avatar: "",
-    bio: "",
-    followers: null,
-    following: null,
-    location: "",
-  });
-
-  const [userRepos, setUserRepos] = useState<Repo[]>([]);
-
-  useFetchData(username, setUserInfo, setUserRepos);
+  const { userInfo, userRepos } = useFetchData(username);
 
   const { searchResults } = useSearchResults(searchUser);
 

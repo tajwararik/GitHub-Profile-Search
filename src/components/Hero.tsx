@@ -22,6 +22,7 @@ function Hero({
           />
           <input
             type="text"
+            value={searchUser}
             className="w-full text-xs font-semibold text-fn-white placeholder:text-fn-white bg-background py-3 pl-9 mb-2 rounded-lg outline-0"
             placeholder="username"
             onChange={handleSearchUser}
@@ -40,7 +41,7 @@ function Hero({
         <div className="w-full flex flex-col gap-8 md:flex-row mt-32 z-10">
           <div className="size-25 bg-background p-1.5 rounded-xl">
             <img
-              src={userInfo.avatar}
+              src={userInfo?.avatar}
               alt="user avatar"
               className="display-image"
             />
@@ -49,22 +50,22 @@ function Hero({
           <div className="flex flex-col items-start gap-y-5 md:flex-row md:items-end md:gap-x-5 text-xs font-medium">
             <p className="info">
               Followers <span className="separator"> | </span>
-              {userInfo.followers}
+              {userInfo?.followers}
             </p>
             <p className="info">
               Following <span className="separator"> | </span>
-              {userInfo.following}
+              {userInfo?.following}
             </p>
             <p className="info">
               Location <span className="separator"> | </span>
-              {userInfo.location}
+              {userInfo?.location}
             </p>
           </div>
         </div>
 
         <div className="w-full mt-7">
-          <h1 className="text-3xl mb-1.5">{userInfo.username}</h1>
-          <p>{userInfo.bio}</p>
+          <h1 className="text-3xl mb-1.5">{userInfo?.username}</h1>
+          <p>{userInfo?.bio}</p>
         </div>
       </section>
     </>

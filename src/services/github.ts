@@ -6,33 +6,39 @@ export const useSearchResults = (searchUser: string) => {
   const [searchResults, setSearchResults] = useState<SearchResults[]>([]);
 
   useEffect(() => {
-    if (!searchUser) return;
+    if (!searchUser.trim()) {
+      setSearchResults([]);
+      return;
+    }
 
     const controller = new AbortController();
 
-    fetch(`https://api.github.com/search/users?q=${searchUser}&per_page=4`, {
-      signal: controller.signal,
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error("Failed to fetch search results.");
-
-        return response.json();
+    const timerId = setTimeout(() => {
+      fetch(`https://api.github.com/search/users?q=${searchUser}&per_page=4`, {
+        signal: controller.signal,
       })
-      .then((data) => {
-        const results: SearchResults[] = data.items.map((result: any) => ({
-          id: result.id,
-          username: result.login,
-          avatar: result.avatar_url,
-          url: result.url,
-        }));
+        .then((response) => {
+          if (!response.ok) throw new Error("Failed to fetch search results.");
 
-        setSearchResults(results);
-      })
-      .catch((error) => {
-        if (error.name !== "AbortError") console.log(error);
-      });
+          return response.json();
+        })
+        .then((data) => {
+          const results: SearchResults[] = data.items.map((result: any) => ({
+            id: result.id,
+            username: result.login,
+            avatar: result.avatar_url,
+            url: result.url,
+          }));
+
+          setSearchResults(results);
+        })
+        .catch((error) => {
+          if (error.name !== "AbortError") console.log(error);
+        });
+    }, 300);
 
     return () => {
+      clearTimeout(timerId);
       controller.abort();
     };
   }, [searchUser]);
@@ -86,7 +92,6 @@ export const useFetchData = (username: string) => {
         }));
 
         setUserRepos(repos);
-        setLoading(false);
       })
       .catch((error) => {
         if (error.name !== "AbortError") console.log(error);

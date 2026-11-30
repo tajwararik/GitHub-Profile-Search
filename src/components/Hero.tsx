@@ -1,3 +1,4 @@
+import { useRef, useEffect } from "react";
 import type { HeroProps } from "../types";
 import SearchIcon from "../../resources/Search.svg";
 import ShowResults from "./ShowResults";
@@ -9,6 +10,12 @@ function Hero({
   searchResults,
   handleGetUser,
 }: HeroProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
   return (
     <>
       <div className="w-full min-h-60 bg-hero md:bg-hero-md bg-no-repeat bg-top bg-cover absolute"></div>
@@ -22,6 +29,7 @@ function Hero({
           />
           <input
             type="text"
+            ref={inputRef}
             value={searchUser}
             className="w-full text-xs font-semibold text-fn-white placeholder:text-fn-white bg-background py-3 pl-9 mb-2 rounded-lg outline-0"
             placeholder="username"

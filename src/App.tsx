@@ -9,6 +9,8 @@ function App() {
 
   const [searchUser, setSearchUser] = useState("");
 
+  const [viewAll, setViewAll] = useState(false);
+
   const { userInfo, userRepos, loading } = useFetchData(username);
 
   const { searchResults } = useSearchResults(searchUser);
@@ -20,7 +22,10 @@ function App() {
   const handleGetUser = (username: string) => {
     setUsername(username);
     setSearchUser("");
+    setViewAll(false);
   };
+
+  const displayRepos = !viewAll ? userRepos.slice(0, 4) : userRepos;
 
   return (
     <main className="w-full min-h-screen font-fn relative">
@@ -37,7 +42,15 @@ function App() {
             searchResults={searchResults}
             handleGetUser={handleGetUser}
           />
-          <DisplayRepos userRepos={userRepos} />
+          <DisplayRepos userRepos={displayRepos} />
+          {!viewAll && (
+            <p
+              className="w-fit text-sm font-semibold text-fn-white mx-auto mb-12 cursor-pointer"
+              onClick={() => setViewAll(true)}
+            >
+              View all repositories
+            </p>
+          )}
         </>
       )}
     </main>

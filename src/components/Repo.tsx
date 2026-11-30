@@ -9,7 +9,7 @@ function DisplayRepos({ userRepos }: RepoProps) {
       {userRepos.map((repo: Repo) => (
         <div
           key={repo.id}
-          className="bg-[linear-gradient(95deg,#111729_3%,#1d1b48_99.61%)] p-5 my-8 rounded-xl"
+          className="bg-[linear-gradient(95deg,#111729_3%,#1d1b48_99.61%)] p-5 mt-8 mb-4 rounded-xl"
         >
           <a href={repo.url} target="_blank">
             <div>
